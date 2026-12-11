@@ -1,0 +1,31 @@
+name: Montar o app
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Abrir o codigo
+        run: unzip -o fonte.zip -d .
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Montar APK
+        run: gradle --no-daemon assembleRelease
+        env:
+          VERSAO: ${{ github.run_number }}
+      - name: Publicar
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk MelhorDeSi-Widgets.apk
+          gh release create "v${{ github.run_number }}" MelhorDeSi-Widgets.apk --title "Versão ${{ github.run_number }}" --notes "Baixe o MelhorDeSi-Widgets.apk e instale no celular." --latest
+        env:
+          GH_TOKEN: ${{ github.token }}
