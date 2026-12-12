@@ -1,0 +1,139 @@
+===== depois =====
+tela abriu
+
+sem-conexao frase: FRASE DO DIA | Toque pra conectar |  | 
+
+sem-conexao habitos: Hábitos de hoje |  | Toque no título pra conectar | 
+
+sem-conexao seq: SEQUÊNCIA |  |  | Toque pra conectar | ✓ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | 
+
+sem-conexao contagem: FALTAM |  |  |  | Toque pra conectar | 
+
+sem-conexao gastos: MÊS |  | gastos | Toque pra conectar | 
+
+sem-conexao sonho:  | MEU SONHO | Toque pra conectar |  | 
+
+sem-conexao treino: TREINO DE HOJE | Toque pra conectar |  |  | 
+
+sem-conexao conta: PRÓXIMA CONTA | Toque pra conectar |  |  | 
+
+sem-conexao agua: HOJE | Água 💧 | Toque pra conectar | Refeições 🍽 |  | + 1 copo d'água | 
+
+sem-conexao projeto:  | PROJETO EM FOCO | Toque pra conectar |  |  | 
+
+sincronizou=true erro=
+
+com-dados frase: DISCIPLINA | “Frase de teste” | — Alguem | 
+
+com-dados habitos: Hábitos de hoje | 0 de 2 | 💧  Agua | ✓ | Ler | ✓ | 
+
+com-dados seq: SEQUÊNCIA | 0 | dias seguidos | 💧  Agua | ✓ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | □ | 
+
+com-dados contagem: FALTAM | 29 | dias | ⭐ | Evento · 10/01 | 
+
+com-dados gastos: DEZEMBRO | R$ 12,50 | gastos | ● Mercado 100% | 
+
+com-dados sonho: 💰 | MEU SONHO | Viagem | R$ 100,00 de R$ 1.000,00 | 
+
+com-dados treino: TREINO DE HOJE | Perna | 40 min | Treinar agora | 
+
+com-dados conta: PRÓXIMA CONTA | Internet · dia 15 | R$ 99,90 | vence em 3 dias | 
+
+com-dados agua: HOJE | Água 💧 | 0 de 3 L | Refeições 🍽 | 0 de 2 | + 1 copo d'água | 
+
+com-dados projeto: 💀 | PROJETO EM FOCO | Modo Caveira | 0 dias seguidos · 0 de 12 dias | ✓ | J | 
+
+colocar frase=true
+
+colocar habitos=true
+
+colocar seq=true
+
+colocar contagem=true
+
+colocar gastos=true
+
+colocar sonho=true
+
+colocar treino=true
+
+colocar conta=true
+
+colocar agua=true
+
+colocar projeto=true
+
+na-tela: DISCIPLINA | “Frase de teste” | — Alguem | 
+
+na-tela: Hábitos de hoje | 0 de 2 | 💧  Agua | ✓ | Ler | ✓ | 
+
+na-tela: SEQUÊNCIA | 0 | dias seguidos | 💧  Agua | ✓ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | □ | 
+
+na-tela: FALTAM | 29 | dias | ⭐ | Evento · 10/01 | 
+
+na-tela: DEZEMBRO | R$ 12,50 | gastos | ● Mercado 100% | 
+
+na-tela: 💰 | MEU SONHO | Viagem | R$ 100,00 de R$ 1.000,00 | 
+
+na-tela: TREINO DE HOJE | Perna | 40 min | Treinar agora | 
+
+na-tela: PRÓXIMA CONTA | Internet · dia 15 | R$ 99,90 | vence em 3 dias | 
+
+na-tela: HOJE | Água 💧 | 0 de 3 L | Refeições 🍽 | 0 de 2 | + 1 copo d'água | 
+
+na-tela: 💀 | PROJETO EM FOCO | Modo Caveira | 0 dias seguidos · 0 de 12 dias | ✓ | J | 
+
+app vivo depois dos widgets
+
+toque no habito=true
+
+marcacoes recebidas=1 [{"t":"Habitos_Registro","k":"2026-12-12|h1","row":{"data":"2026-12-12","habito_id":"h1","feito":true,"atualizado_em":"2026-12-12T08:53:56.712445Z"},"del":false}] fila=0
+
+toque no copo=true
+
+toque no check do projeto=true
+
+agua/projeto enviados: [{"t":"Refeicoes_Registro","k":"2026-12-12|agua","row":{"data":"2026-12-12","refeicao_id":"agua","quantidade_l":1.25},"del":false}, {"t":"Projetos_Checks","k":"2026-12-12|p1|dia","row":{"data":"2026-12-12","projeto_id":"p1","item":"dia","feito":true},"del":false}] fila=0
+
+alarme exato liberado=true
+
+buscas em 100s=0
+
+buscas em 195s=1
+
+meta ok
+
+fotos ok
+
+fundos ok
+
+todos redesenhados
+
+buscas marcadas: 13(em 10 min) 12(em 4 min) 11(em 1 min) 
+
+chave errada: pedidos em 20s=1 erro=A chave não bateu. Conecte de novo.
+
+chave-errada frase: FRASE DO DIA | A chave não bateu. Conecte de novo. |  | 
+
+chave-errada habitos: Hábitos de hoje |  | A chave não bateu. Conecte de novo. | 
+
+chave-errada seq: SEQUÊNCIA |  |  | A chave não bateu. Conecte de novo. | ✓ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | 
+
+chave-errada contagem: FALTAM |  |  |  | A chave não bateu. Conecte de novo. | 
+
+chave-errada gastos: MÊS |  | gastos | A chave não bateu. Conecte de novo. | 
+
+chave-errada sonho:  | MEU SONHO | A chave não bateu. Conecte de novo. |  | 
+
+chave-errada treino: TREINO DE HOJE | A chave não bateu. Conecte de novo. |  |  | 
+
+chave-errada conta: PRÓXIMA CONTA | A chave não bateu. Conecte de novo. |  |  | 
+
+chave-errada agua: HOJE | Água 💧 | A chave não bateu. Conecte de novo. | Refeições 🍽 |  | + 1 copo d'água | 
+
+chave-errada projeto:  | PROJETO EM FOCO | A chave não bateu. Conecte de novo. |  |  | 
+
+INSTRUMENTATION_RESULT: stream=FIM
+
+INSTRUMENTATION_CODE: -1
+--- erros do Android
