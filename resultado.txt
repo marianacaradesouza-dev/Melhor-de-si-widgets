@@ -1,0 +1,5 @@
+INSTRUMENTATION_RESULT: stream=autor=false fundo=false
+wikipedia falhou java.net.UnknownHostException: Unable to resolve host "pt.wikipedia.org": No address associated with hostname
+OK
+
+INSTRUMENTATION_CODE: -1
