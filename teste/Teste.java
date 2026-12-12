@@ -47,7 +47,7 @@ public class Teste extends Instrumentation {
                 v.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
                 v.layout(0, 0, w, h);
                 Canvas cv = new Canvas(bm);
-                cv.drawColor(0xFF4A6FA5);
+                cv.drawColor(nome.equals("largo") ? 0xFFEDE7DB : 0xFF4A6FA5);
                 v.draw(cv);
             } catch (Throwable e) { er[0] = e; }
         });
