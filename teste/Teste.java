@@ -100,6 +100,38 @@ public class Teste extends Instrumentation {
             log("fotos ok");
         });
 
+        passo("sonho", () -> {
+            float d = c.getResources().getDisplayMetrics().density;
+            int w = (int) (360 * d), h = (int) (170 * d);
+            for (String tema : new String[]{"", "viagem", "dinheiro", "namorada", "casamento", "carro", "casa", "estudo"}) {
+                JSONObject root = Dados.cache(c);
+                JSONArray cfg = root.getJSONObject("dados").getJSONArray("Config");
+                for (int i = cfg.length() - 1; i >= 0; i--) if (cfg.getJSONObject(i).optString("chave").startsWith("fundo|")) cfg.remove(i);
+                cfg.put(new JSONObject().put("chave", "fundo|x1").put("valor", tema));
+                JSONObject cx = root.getJSONObject("dados").getJSONArray("Fin_Caixinhas").getJSONObject(0);
+                cx.put("cor", "#FFB703").put("guardado", 600).put("meta_valor", 2000).put("nome", "Teste");
+                android.graphics.Bitmap bm = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888);
+                runOnMainSync(() -> {
+                    View v = Render.montar(c, "sonho").apply(c, new FrameLayout(c));
+                    v.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
+                    v.layout(0, 0, w, h); v.draw(new android.graphics.Canvas(bm));
+                });
+                try (FileOutputStream o = new FileOutputStream(new File(c.getFilesDir(), "img_sonho" + tema + ".png"))) { bm.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, o); }
+            }
+            log("fundos ok");
+            Render.atualizarTodos(c);
+            log("todos redesenhados");
+        });
+        passo("atualizar sozinho", () -> {
+            android.app.job.JobScheduler js = c.getSystemService(android.app.job.JobScheduler.class);
+            for (android.app.job.JobInfo j : js.getAllPendingJobs()) if (j.getId() >= 11) js.cancel(j.getId());
+            c.startActivity(new Intent(c, Abrir.class).setData(android.net.Uri.parse(Dados.APP)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            dorme(3000);
+            StringBuilder s = new StringBuilder();
+            for (android.app.job.JobInfo j : js.getAllPendingJobs()) s.append(j.getId()).append(j.isPeriodic() ? "(cada " + j.getIntervalMillis() / 60000 + " min) " : "(em " + j.getMinLatencyMillis() / 60000 + " min) ");
+            log("buscas marcadas: " + s);
+        });
+
         passo("chave errada", () -> {
             modo = "chave";
             new File(c.getFilesDir(), "dados.json").delete();
