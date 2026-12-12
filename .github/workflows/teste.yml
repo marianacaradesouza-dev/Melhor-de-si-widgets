@@ -21,17 +21,11 @@ jobs:
           gradle-version: '8.7'
       - name: Montar versoes de teste
         run: |
-          mkdir -p apks
-          cp fonte.zip depois.zip
-          for v in depois; do
-            mkdir obra-$v && unzip -q $v.zip -d obra-$v
-            mkdir -p obra-$v/app/src/androidTest/java/br/ms/melhordesi/widgets obra-$v/app/src/debug
-            cp teste/Teste.java obra-$v/app/src/androidTest/java/br/ms/melhordesi/widgets/
-            sed -i 's/targetSdk 34/targetSdk 34\n        testInstrumentationRunner "br.ms.melhordesi.widgets.Teste"/' obra-$v/app/build.gradle
-            echo '<manifest xmlns:android="http://schemas.android.com/apk/res/android"><application android:usesCleartextTraffic="true"/></manifest>' > obra-$v/app/src/debug/AndroidManifest.xml
-            (cd obra-$v && gradle -q assembleDebug assembleDebugAndroidTest)
-            cp obra-$v/app/build/outputs/apk/debug/app-debug.apk apks/$v-app.apk
-            cp obra-$v/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk apks/$v-test.apk
+          mkdir -p apks obra && unzip -q fonte.zip -d obra
+          cd obra
+          for n in 1 999; do
+            VERSAO=$n gradle -q assembleRelease
+            cp app/build/outputs/apk/release/app-release.apk ../apks/v$n.apk
           done
       - name: Ligar KVM
         run: |
@@ -43,7 +37,7 @@ jobs:
           api-level: 34
           arch: x86_64
           profile: pixel_6
-          script: bash teste/rodar.sh
+          script: mkdir -p fotos && python3 teste/atualizar.py
       - name: Guardar resultado
         if: always()
         run: |
