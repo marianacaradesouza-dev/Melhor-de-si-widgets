@@ -1,0 +1,51 @@
+name: Testar widgets
+on:
+  push:
+    branches: [teste-revisao]
+permissions:
+  contents: write
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Montar versoes de teste
+        run: |
+          mkdir -p apks
+          git show ed36c58~1:fonte.zip > antes.zip
+          cp fonte.zip depois.zip
+          for v in antes depois; do
+            mkdir obra-$v && unzip -q $v.zip -d obra-$v
+            mkdir -p obra-$v/app/src/androidTest/java/br/ms/melhordesi/widgets obra-$v/app/src/debug
+            cp teste/Teste.java obra-$v/app/src/androidTest/java/br/ms/melhordesi/widgets/
+            sed -i 's/targetSdk 34/targetSdk 34\n        testInstrumentationRunner "br.ms.melhordesi.widgets.Teste"/' obra-$v/app/build.gradle
+            echo '<manifest xmlns:android="http://schemas.android.com/apk/res/android"><application android:usesCleartextTraffic="true"/></manifest>' > obra-$v/app/src/debug/AndroidManifest.xml
+            (cd obra-$v && gradle -q assembleDebug assembleDebugAndroidTest)
+            cp obra-$v/app/build/outputs/apk/debug/app-debug.apk apks/$v-app.apk
+            cp obra-$v/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk apks/$v-test.apk
+          done
+      - name: Ligar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: pixel_6
+          script: bash teste/rodar.sh
+      - name: Guardar resultado
+        if: always()
+        run: |
+          git config user.name teste && git config user.email teste@users.noreply.github.com
+          git add -f resultado.txt && git commit -qm "Resultado do teste" && git push -q

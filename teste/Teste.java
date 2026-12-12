@@ -1,0 +1,135 @@
+package br.ms.melhordesi.widgets;
+
+import android.app.Activity;
+import android.app.Instrumentation;
+import android.appwidget.*;
+import android.content.*;
+import android.os.Bundle;
+import android.view.*;
+import android.widget.*;
+import org.json.*;
+import java.io.*;
+import java.net.*;
+import java.util.*;
+
+public class Teste extends Instrumentation {
+    final StringBuilder out = new StringBuilder();
+    volatile String modo = "ok";
+    volatile int posts = 0;
+    final List<String> ops = Collections.synchronizedList(new ArrayList<>());
+
+    @Override public void onCreate(Bundle b) { super.onCreate(b); start(); }
+
+    void log(String s) { out.append(s).append('\n'); Bundle b = new Bundle(); b.putString("stream", s + "\n"); sendStatus(0, b); }
+    interface Passo { void run() throws Throwable; }
+    void passo(String nome, Passo p) { try { p.run(); } catch (Throwable t) { log("FALHOU " + nome + ": " + t); } }
+    void dorme(long ms) { try { Thread.sleep(ms); } catch (InterruptedException e) { } }
+
+    static String textos(View v) {
+        if (v.getVisibility() != View.VISIBLE) return "";
+        if (v instanceof TextView) return ((TextView) v).getText() + " | ";
+        StringBuilder s = new StringBuilder();
+        if (v instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) s.append(textos(((ViewGroup) v).getChildAt(i)));
+        return s.toString();
+    }
+
+    void desenhar(Context c, String fase) {
+        for (Object[] t : Render.TIPOS) passo(fase + " " + t[0], () -> {
+            final String[] r = {null}; final Throwable[] er = {null};
+            runOnMainSync(() -> { try { r[0] = textos(Render.montar(c, (String) t[0]).apply(c, new FrameLayout(c))); } catch (Throwable e) { er[0] = e; } });
+            if (er[0] != null) throw er[0];
+            log(fase + " " + t[0] + ": " + r[0].replace('\n', ' '));
+        });
+    }
+
+    @Override public void onStart() {
+        Context c = getTargetContext();
+        passo("servidor", this::servidor);
+        passo("abrir tela", () -> {
+            Activity a = startActivitySync(new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            dorme(1500); log("tela abriu"); runOnMainSync(a::finish);
+        });
+        desenhar(c, "sem-conexao");
+        passo("sincronizar", () -> {
+            Dados.salvarConexao(c, "http://127.0.0.1:8765/exec", "teste");
+            log("sincronizou=" + Sync.rodar(c) + " erro=" + Dados.erro(c));
+        });
+        desenhar(c, "com-dados");
+
+        passo("widgets na tela", () -> {
+            AppWidgetManager m = AppWidgetManager.getInstance(c);
+            AppWidgetHost host = new AppWidgetHost(c, 7);
+            runOnMainSync(host::startListening);
+            List<AppWidgetHostView> vs = new ArrayList<>();
+            for (Object[] t : Render.TIPOS) {
+                int id = host.allocateAppWidgetId();
+                boolean ok = m.bindAppWidgetIdIfAllowed(id, new ComponentName(c, (Class<?>) t[1]));
+                log("colocar " + t[0] + "=" + ok);
+                if (ok) runOnMainSync(() -> vs.add(host.createView(c, id, m.getAppWidgetInfo(id))));
+            }
+            dorme(6000);
+            runOnMainSync(() -> { for (View v : vs) log("na-tela: " + textos(v).replace('\n', ' ')); });
+            log("app vivo depois dos widgets");
+            int antes = ops.size();
+            runOnMainSync(() -> { for (View v : vs) { View h = v.findViewById(R.id.h0); if (h != null) { log("toque no habito=" + h.performClick()); break; } } });
+            dorme(8000);
+            log("marcacoes recebidas=" + (ops.size() - antes) + " " + ops + " fila=" + Dados.fila(c).length());
+        });
+
+        passo("chave errada", () -> {
+            modo = "chave";
+            new File(c.getFilesDir(), "dados.json").delete();
+            int antes = posts;
+            Sync.agora(c);
+            dorme(20000);
+            log("chave errada: pedidos em 20s=" + (posts - antes) + " erro=" + Dados.erro(c));
+        });
+        desenhar(c, "chave-errada");
+
+        Bundle b = new Bundle(); b.putString("stream", "FIM\n"); finish(Activity.RESULT_OK, b);
+    }
+
+    void servidor() throws Exception {
+        ServerSocket ss = new ServerSocket(8765, 50, InetAddress.getByName("127.0.0.1"));
+        Thread t = new Thread(() -> {
+            while (true) try (Socket s = ss.accept()) {
+                InputStream in = s.getInputStream();
+                String req = linha(in); int n = 0;
+                for (String h = linha(in); !h.isEmpty(); h = linha(in)) if (h.toLowerCase().startsWith("content-length:")) n = Integer.parseInt(h.substring(15).trim());
+                byte[] corpo = new byte[n]; new DataInputStream(in).readFully(corpo);
+                OutputStream o = s.getOutputStream();
+                if (req.startsWith("POST")) {
+                    posts++;
+                    JSONArray a = new JSONObject(new String(corpo, "UTF-8")).optJSONArray("ops");
+                    for (int i = 0; a != null && i < a.length(); i++) ops.add(a.getJSONObject(i).optString("k"));
+                    o.write("HTTP/1.1 302 Found\r\nLocation: /eco\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".getBytes());
+                } else {
+                    byte[] r = (modo.equals("ok") ? dados() : "{\"ok\":false,\"erro\":\"chave\"}").getBytes("UTF-8");
+                    o.write(("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: " + r.length + "\r\nConnection: close\r\n\r\n").getBytes());
+                    o.write(r);
+                }
+                o.flush();
+            } catch (Exception e) { log("servidor: " + e); }
+        });
+        t.setDaemon(true); t.start();
+    }
+
+    static String linha(InputStream in) throws IOException {
+        StringBuilder s = new StringBuilder();
+        for (int ch = in.read(); ch >= 0 && ch != '\n'; ch = in.read()) if (ch != '\r') s.append((char) ch);
+        return s.toString();
+    }
+
+    static String dados() {
+        String hoje = Dados.hoje(), dow = Dados.dow(hoje);
+        return ("{'ok':true,'agenda':[],'dados':{"
+            + "'Habitos':[{'id':'h1','nome':'Agua','emoji':'💧','ativo':true,'ordem':1},{'id':'h2','nome':'Ler','ativo':'','ordem':2}],"
+            + "'Habitos_Registro':[],"
+            + "'Frases':[{'id':'f1','texto':'Frase de teste','autor':'Alguem','tema':'disciplina','ativa':true}],"
+            + "'Config':[{'chave':'contagens','valor':'[{\\'id\\':\\'c1\\',\\'nome\\':\\'Evento\\',\\'data\\':\\'2027-01-10\\',\\'criado\\':\\'2026-12-01\\'}]'}],"
+            + "'Fin_Lancamentos':[{'data':'" + hoje + "','tipo':'saida','valor':12.5,'categoria':'Mercado'}],"
+            + "'Fin_Caixinhas':[{'id':'x1','nome':'Viagem','meta_valor':1000,'guardado':100}],"
+            + "'Treinos':[{'id':'t1','nome':'Perna','dia_semana':'" + dow + "','duracao_min':40}]"
+            + "}}").replace("\\'", "\u0001").replace('\'', '"').replace("\u0001", "\\\"");
+    }
+}
