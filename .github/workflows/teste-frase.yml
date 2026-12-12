@@ -23,6 +23,7 @@ jobs:
           mkdir -p obra/app/src/androidTest/java/br/ms/melhordesi/widgets
           cp teste/Teste.java obra/app/src/androidTest/java/br/ms/melhordesi/widgets/
           sed -i "s/defaultConfig {/defaultConfig {\n        testInstrumentationRunner 'br.ms.melhordesi.widgets.Teste'/" obra/app/build.gradle
+          sed -i "s/<application/<application android:usesCleartextTraffic=\"true\"/" obra/app/src/main/AndroidManifest.xml
           cd obra && gradle -q assembleDebug assembleDebugAndroidTest
       - name: Ligar KVM
         run: |
