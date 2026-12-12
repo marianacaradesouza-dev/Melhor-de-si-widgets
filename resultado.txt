@@ -1,0 +1,11 @@
+INSTRUMENTATION_RESULT: stream=autor=false fundo=false
+wikipedia=200 tem miniatura=true
+OK
+
+INSTRUMENTATION_CODE: -1
+wiki Sêneca True
+wiki Marco Aurélio True
+wiki Siddhartha Gautama True
+wiki Confúcio True
+wiki Quinto Horácio Flaco True
+wiki Maya Angelou True
