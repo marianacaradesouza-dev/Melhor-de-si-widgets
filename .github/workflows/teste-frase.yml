@@ -1,7 +1,7 @@
-name: Testar rosca
+name: Testar frase
 on:
   push:
-    branches: [teste-rosca]
+    branches: [teste-frase]
 permissions:
   contents: write
 jobs:
