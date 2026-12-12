@@ -125,7 +125,7 @@ public class Teste extends Instrumentation {
         passo("atualizar sozinho", () -> {
             android.app.job.JobScheduler js = c.getSystemService(android.app.job.JobScheduler.class);
             for (android.app.job.JobInfo j : js.getAllPendingJobs()) if (j.getId() >= 11) js.cancel(j.getId());
-            c.startActivity(new Intent(c, Abrir.class).setData(android.net.Uri.parse(Dados.APP)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            c.startActivity(new Intent(c, Abrir.class).setData(android.net.Uri.parse("semapp://x")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             dorme(3000);
             StringBuilder s = new StringBuilder();
             for (android.app.job.JobInfo j : js.getAllPendingJobs()) s.append(j.getId()).append(j.isPeriodic() ? "(cada " + j.getIntervalMillis() / 60000 + " min) " : "(em " + j.getMinLatencyMillis() / 60000 + " min) ");
