@@ -1,0 +1,12 @@
+instalar: Performing Streamed Install
+Success
+antes: ['1.1']
+toquei: Atualizar app para 1.8
+toquei: Allow from this source
+toquei: Atualizar app para 1.8
+toquei: UPDATE
+depois: ['1.8']
+versao 999: Performing Streamed Install
+Success
+toquei: ✓ Você já está na versão mais nova
+erros: 
