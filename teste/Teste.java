@@ -84,6 +84,42 @@ public class Teste extends Instrumentation {
             log("agua/projeto enviados: " + ops.subList(a2, ops.size()) + " fila=" + Dados.fila(c).length());
         });
 
+        passo("de 3 em 3", () -> {
+            android.app.job.JobScheduler js = c.getSystemService(android.app.job.JobScheduler.class);
+            js.cancelAll();
+            Sync.tique(c);
+            log("alarme exato liberado=" + (android.os.Build.VERSION.SDK_INT < 31 || c.getSystemService(android.app.AlarmManager.class).canScheduleExactAlarms()));
+            int antes = posts;
+            dorme(100000);
+            js.cancelAll();
+            log("buscas em 100s=" + (posts - antes));
+            dorme(95000);
+            log("buscas em 195s=" + (posts - antes));
+        });
+
+        passo("meta", () -> {
+            float d = c.getResources().getDisplayMetrics().density;
+            int w = (int) (360 * d), h = (int) (170 * d);
+            JSONObject root = Dados.cache(c);
+            JSONObject dd = root.getJSONObject("dados");
+            JSONObject p = dd.getJSONArray("Projetos").getJSONObject(0);
+            p.put("modelo", "branco").put("cor", "#3A86FF").put("nome", "Meta teste").put("status", "ativo");
+            dd.put("Projetos_Itens", new JSONArray().put(new JSONObject().put("projeto_id", "p1").put("titulo", "A").put("tipo", "meta").put("feito", true))
+                    .put(new JSONObject().put("projeto_id", "p1").put("titulo", "B").put("tipo", "meta")).put(new JSONObject().put("projeto_id", "p1").put("titulo", "C").put("tipo", "meta")));
+            for (String tema : new String[]{"", "viagem"}) {
+                dd.getJSONArray("Config").put(new JSONObject().put("chave", "fundo|p1").put("valor", tema));
+                android.graphics.Bitmap bm = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888);
+                runOnMainSync(() -> {
+                    View v = Render.montar(c, "projeto").apply(c, new FrameLayout(c));
+                    v.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
+                    v.layout(0, 0, w, h); v.draw(new android.graphics.Canvas(bm));
+                });
+                try (FileOutputStream o = new FileOutputStream(new File(c.getFilesDir(), "img_meta" + tema + ".png"))) { bm.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, o); }
+                for (int i = dd.getJSONArray("Config").length() - 1; i >= 0; i--) if (dd.getJSONArray("Config").getJSONObject(i).optString("chave").startsWith("fundo|")) dd.getJSONArray("Config").remove(i);
+            }
+            log("meta ok");
+        });
+
         passo("fotos", () -> {
             float d = c.getResources().getDisplayMetrics().density;
             String[][] f = {{"conta","170","170"},{"agua","170","170"},{"agua","150","150"},{"projeto","360","170"}};
