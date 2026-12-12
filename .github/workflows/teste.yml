@@ -22,9 +22,8 @@ jobs:
       - name: Montar versoes de teste
         run: |
           mkdir -p apks
-          git show ed36c58~1:fonte.zip > antes.zip
           cp fonte.zip depois.zip
-          for v in antes depois; do
+          for v in depois; do
             mkdir obra-$v && unzip -q $v.zip -d obra-$v
             mkdir -p obra-$v/app/src/androidTest/java/br/ms/melhordesi/widgets obra-$v/app/src/debug
             cp teste/Teste.java obra-$v/app/src/androidTest/java/br/ms/melhordesi/widgets/
@@ -48,4 +47,4 @@ jobs:
         if: always()
         run: |
           git config user.name teste && git config user.email teste@users.noreply.github.com
-          git add -f resultado.txt && git commit -qm "Resultado do teste" && git push -q
+          git add -f resultado.txt fotos && git commit -qm "Resultado do teste" && git push -q

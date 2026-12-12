@@ -16,6 +16,7 @@ public class Teste extends Instrumentation {
     final StringBuilder out = new StringBuilder();
     volatile String modo = "ok";
     volatile int posts = 0;
+    volatile double aguaLa = 0;
     final List<String> ops = Collections.synchronizedList(new ArrayList<>());
 
     @Override public void onCreate(Bundle b) { super.onCreate(b); start(); }
@@ -74,6 +75,29 @@ public class Teste extends Instrumentation {
             runOnMainSync(() -> { for (View v : vs) { View h = v.findViewById(R.id.h0); if (h != null) { log("toque no habito=" + h.performClick()); break; } } });
             dorme(8000);
             log("marcacoes recebidas=" + (ops.size() - antes) + " " + ops + " fila=" + Dados.fila(c).length());
+            aguaLa = 1.0;
+            int a2 = ops.size();
+            runOnMainSync(() -> { for (View v : vs) { View b = v.findViewById(R.id.copo); if (b != null) log("toque no copo=" + b.performClick()); } });
+            dorme(9000);
+            runOnMainSync(() -> { for (View v : vs) { View b = v.findViewById(R.id.itens); if (b != null) log("toque no check do projeto=" + v.findViewById(R.id.ck).performClick()); } });
+            dorme(9000);
+            log("agua/projeto enviados: " + ops.subList(a2, ops.size()) + " fila=" + Dados.fila(c).length());
+        });
+
+        passo("fotos", () -> {
+            float d = c.getResources().getDisplayMetrics().density;
+            String[][] f = {{"conta","170","170"},{"agua","170","170"},{"agua","150","150"},{"projeto","360","170"}};
+            for (String[] x : f) {
+                int w = (int) (Integer.parseInt(x[1]) * d), h = (int) (Integer.parseInt(x[2]) * d);
+                android.graphics.Bitmap bm = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888);
+                runOnMainSync(() -> {
+                    View v = Render.montar(c, x[0]).apply(c, new FrameLayout(c));
+                    v.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
+                    v.layout(0, 0, w, h); v.draw(new android.graphics.Canvas(bm));
+                });
+                try (FileOutputStream o = new FileOutputStream(new File(c.getFilesDir(), "img_" + x[0] + x[1] + ".png"))) { bm.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, o); }
+            }
+            log("fotos ok");
         });
 
         passo("chave errada", () -> {
@@ -101,10 +125,10 @@ public class Teste extends Instrumentation {
                 if (req.startsWith("POST")) {
                     posts++;
                     JSONArray a = new JSONObject(new String(corpo, "UTF-8")).optJSONArray("ops");
-                    for (int i = 0; a != null && i < a.length(); i++) ops.add(a.getJSONObject(i).optString("k"));
+                    for (int i = 0; a != null && i < a.length(); i++) ops.add(a.getJSONObject(i).toString());
                     o.write("HTTP/1.1 302 Found\r\nLocation: /eco\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".getBytes());
                 } else {
-                    byte[] r = (modo.equals("ok") ? dados() : "{\"ok\":false,\"erro\":\"chave\"}").getBytes("UTF-8");
+                    byte[] r = (modo.equals("ok") ? dados().replace("\"Refeicoes_Registro\":[", "\"Refeicoes_Registro\":[" + (aguaLa > 0 ? "{\"data\":\"" + Dados.hoje() + "\",\"refeicao_id\":\"agua\",\"quantidade_l\":" + aguaLa + "}" : "")) : "{\"ok\":false,\"erro\":\"chave\"}").getBytes("UTF-8");
                     o.write(("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: " + r.length + "\r\nConnection: close\r\n\r\n").getBytes());
                     o.write(r);
                 }
@@ -124,7 +148,11 @@ public class Teste extends Instrumentation {
         String hoje = Dados.hoje(), dow = Dados.dow(hoje);
         return ("{'ok':true,'agenda':[],'dados':{"
             + "'Habitos':[{'id':'h1','nome':'Agua','emoji':'💧','ativo':true,'ordem':1},{'id':'h2','nome':'Ler','ativo':'','ordem':2}],"
-            + "'Habitos_Registro':[],"
+             + "'Habitos_Registro':[],'Refeicoes_Registro':[],"
+            + "'Refeicoes_Plano':[{'id':'a','ativo':true},{'id':'b','ativo':true}],"
+            + "'Fin_Recorrentes':[{'id':'r1','descricao':'Internet','valor':99.9,'ativo':true,'inicio':'" + Dados.somaDias(hoje, 3) + "'}],"
+            + "'Projetos':[{'id':'p1','nome':'Modo Caveira','emoji':'💀','modelo':'desafio'}],"
+            + "'Projetos_Itens':[{'projeto_id':'p1','titulo':'J','tipo':'meta'}],'Projetos_Checks':[],"
             + "'Frases':[{'id':'f1','texto':'Frase de teste','autor':'Alguem','tema':'disciplina','ativa':true}],"
             + "'Config':[{'chave':'contagens','valor':'[{\\'id\\':\\'c1\\',\\'nome\\':\\'Evento\\',\\'data\\':\\'2027-01-10\\',\\'criado\\':\\'2026-12-01\\'}]'}],"
             + "'Fin_Lancamentos':[{'data':'" + hoje + "','tipo':'saida','valor':12.5,'categoria':'Mercado'}],"
