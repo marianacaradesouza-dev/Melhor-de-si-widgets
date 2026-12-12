@@ -1,0 +1,142 @@
+===== antes =====
+tela abriu
+
+sem-conexao frase: FRASE DO DIA | Toque pra conectar |  | 
+
+sem-conexao habitos: Hábitos de hoje |  | Toque no título pra conectar | 
+
+sem-conexao seq: SEQUÊNCIA |  |  | Toque pra conectar | ✓ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | 
+
+sem-conexao contagem: FALTAM |  |  |  | Toque pra conectar | 
+
+sem-conexao gastos: MÊS |  | gastos | Toque pra conectar | 
+
+sem-conexao sonho:  | MEU SONHO | Toque pra conectar |  |  | 
+
+sem-conexao treino: TREINO DE HOJE | Toque pra conectar |  |  | 
+
+sincronizou=true erro=
+
+com-dados frase: DISCIPLINA | “Frase de teste” | — Alguem | 
+
+com-dados habitos: Hábitos de hoje | 0 de 2 | 💧  Agua | ✓ | Ler | ✓ | 
+
+com-dados seq: SEQUÊNCIA | 0 | dias seguidos | 💧  Agua | ✓ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | □ | 
+
+com-dados contagem: FALTAM | 29 | dias | ⭐ | Evento · 10/01 | 
+
+com-dados gastos: DEZEMBRO | R$ 12,50 | gastos | ● Mercado 100% | 
+
+com-dados sonho: 💰 | MEU SONHO | Viagem | 10% | R$ 100,00 de R$ 1.000,00 | 
+
+com-dados treino: TREINO DE HOJE | Perna | 40 min | Treinar agora | 
+
+colocar frase=true
+
+colocar habitos=true
+
+INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0
+--- erros do Android
+12-12 06:17:36.258  2284  2284 E AndroidRuntime: FATAL EXCEPTION: main
+12-12 06:17:36.258  2284  2284 E AndroidRuntime: Process: br.ms.melhordesi.widgets, PID: 2284
+12-12 06:17:36.258  2284  2284 E AndroidRuntime: java.lang.RuntimeException: Unable to start receiver br.ms.melhordesi.widgets.WFrase: java.lang.SecurityException: android.permission.ACCESS_NETWORK_STATE required for jobs with a connectivity constraint
+12-12 06:17:36.258  2284  2284 E AndroidRuntime: 	at android.app.ActivityThread.handleReceiver(ActivityThread.java:4458)
+12-12 06:17:36.258  2284  2284 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleReceiver(Unknown Source:0)
+12-12 06:17:36.258  2284  2284 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2256)
+12-12 06:17:36.258  2284  2284 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-12 06:17:36.258  2284  2284 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-12 06:17:36.258  2284  2284 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:294)
+12-12 06:17:36.258  2284  2284 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-12 06:17:36.258  2284  2284 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-12 06:17:36.258  2284  2284 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-12 06:17:36.258  2284  2284 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-12 06:17:36.258  2284  2284 E AndroidRuntime: Caused by: java.lang.SecurityException: android.permission.ACCESS_NETWORK_STATE required for jobs with a connectivity constraint
+12-12 06:17:36.258  2284  2284 E AndroidRuntime: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3057)
+===== depois =====
+tela abriu
+
+sem-conexao frase: FRASE DO DIA | Toque pra conectar |  | 
+
+sem-conexao habitos: Hábitos de hoje |  | Toque no título pra conectar | 
+
+sem-conexao seq: SEQUÊNCIA |  |  | Toque pra conectar | ✓ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | 
+
+sem-conexao contagem: FALTAM |  |  |  | Toque pra conectar | 
+
+sem-conexao gastos: MÊS |  | gastos | Toque pra conectar | 
+
+sem-conexao sonho:  | MEU SONHO | Toque pra conectar |  |  | 
+
+sem-conexao treino: TREINO DE HOJE | Toque pra conectar |  |  | 
+
+sincronizou=true erro=
+
+com-dados frase: DISCIPLINA | “Frase de teste” | — Alguem | 
+
+com-dados habitos: Hábitos de hoje | 0 de 2 | 💧  Agua | ✓ | Ler | ✓ | 
+
+com-dados seq: SEQUÊNCIA | 0 | dias seguidos | 💧  Agua | ✓ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | □ | 
+
+com-dados contagem: FALTAM | 29 | dias | ⭐ | Evento · 10/01 | 
+
+com-dados gastos: DEZEMBRO | R$ 12,50 | gastos | ● Mercado 100% | 
+
+com-dados sonho: 💰 | MEU SONHO | Viagem | 10% | R$ 100,00 de R$ 1.000,00 | 
+
+com-dados treino: TREINO DE HOJE | Perna | 40 min | Treinar agora | 
+
+colocar frase=true
+
+colocar habitos=true
+
+colocar seq=true
+
+colocar contagem=true
+
+colocar gastos=true
+
+colocar sonho=true
+
+colocar treino=true
+
+na-tela: DISCIPLINA | “Frase de teste” | — Alguem | 
+
+na-tela: Hábitos de hoje | 0 de 2 | 💧  Agua | ✓ | Ler | ✓ | 
+
+na-tela: SEQUÊNCIA | 0 | dias seguidos | 💧  Agua | ✓ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | □ | 
+
+na-tela: FALTAM | 29 | dias | ⭐ | Evento · 10/01 | 
+
+na-tela: DEZEMBRO | R$ 12,50 | gastos | ● Mercado 100% | 
+
+na-tela: 💰 | MEU SONHO | Viagem | 10% | R$ 100,00 de R$ 1.000,00 | 
+
+na-tela: TREINO DE HOJE | Perna | 40 min | Treinar agora | 
+
+app vivo depois dos widgets
+
+toque no habito=true
+
+marcacoes recebidas=1 [2026-12-12|h1] fila=0
+
+chave errada: pedidos em 20s=1 erro=A chave não bateu. Conecte de novo.
+
+chave-errada frase: FRASE DO DIA | A chave não bateu. Conecte de novo. |  | 
+
+chave-errada habitos: Hábitos de hoje |  | A chave não bateu. Conecte de novo. | 
+
+chave-errada seq: SEQUÊNCIA |  |  | A chave não bateu. Conecte de novo. | ✓ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | ■ | 
+
+chave-errada contagem: FALTAM |  |  |  | A chave não bateu. Conecte de novo. | 
+
+chave-errada gastos: MÊS |  | gastos | A chave não bateu. Conecte de novo. | 
+
+chave-errada sonho:  | MEU SONHO | A chave não bateu. Conecte de novo. |  |  | 
+
+chave-errada treino: TREINO DE HOJE | A chave não bateu. Conecte de novo. |  |  | 
+
+INSTRUMENTATION_RESULT: stream=FIM
+
+INSTRUMENTATION_CODE: -1
+--- erros do Android
