@@ -12,6 +12,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Abrir o codigo
         run: unzip -o fonte.zip -d .
+      - name: Pegar a chave de assinatura
+        env:
+          CHAVE: ${{ secrets.CHAVE }}
+        run: if [ -n "$CHAVE" ]; then echo "$CHAVE" | base64 -d > app/release.jks; fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -23,6 +27,7 @@ jobs:
         run: gradle --no-daemon assembleRelease
         env:
           VERSAO: ${{ github.run_number }}
+          SENHA: ${{ secrets.SENHA }}
       - name: Publicar
         run: |
           cp app/build/outputs/apk/release/app-release.apk MelhorDeSi-Widgets.apk
